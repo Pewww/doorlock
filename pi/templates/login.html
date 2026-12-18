@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>🔐 원격 도어락 로그인</h1>
+<div class="card">
+  <form method="post">
+    <input type="password" name="password" placeholder="비밀번호" autofocus>
+    <div class="btns"><button class="open" type="submit">로그인</button></div>
+  </form>
+  {% if error %}<p style="color:#c0392b">{{ error }}</p>{% endif %}
+</div>
+{% endblock %}

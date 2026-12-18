@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>📋 출입 기록</h1>
+<div class="card">
+  <table>
+    <thead><tr><th>시각</th><th>이벤트</th><th>출처</th></tr></thead>
+    <tbody>
+    {% for ts, event, source in rows %}
+      <tr><td>{{ ts }}</td><td>{{ event }}</td><td>{{ src.get(source, source) }}</td></tr>
+    {% else %}
+      <tr><td colspan="3">기록 없음</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><a href="/">← 돌아가기</a></p>
+</div>
+{% endblock %}

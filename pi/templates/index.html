@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>🚪 원격 디지털 도어락</h1>
+<div class="card">
+  {% if has_camera %}
+    <img class="stream" src="/stream" alt="현관 카메라">
+  {% else %}
+    <p>카메라가 연결되지 않았습니다.</p>
+  {% endif %}
+</div>
+<div class="card">
+  <p>현재 상태: <span class="state" id="state">확인 중…</span></p>
+  <div class="btns">
+    <button class="open" onclick="send('/unlock')">열기</button>
+    <button class="close" onclick="send('/lock')">잠그기</button>
+  </div>
+  <p id="msg"></p>
+</div>
+<div class="card">
+  <h2 style="font-size:16px">최근 기록</h2>
+  <table><thead><tr><th>시각</th><th>이벤트</th><th>출처</th></tr></thead><tbody id="logs"></tbody></table>
+  <p><a href="/logs">전체 기록</a> · <a href="/logout">로그아웃</a></p>
+</div>
+<script>
+const label = { UNLOCKED: "🔓 열림", LOCKED: "🔒 잠김", UNKNOWN: "알 수 없음" };
+async function send(path) {
+  document.getElementById("msg").textContent = "전송 중…";
+  const r = await fetch(path, { method: "POST" });
+  const j = await r.json();
+  document.getElementById("msg").textContent = j.ok ? "완료" : (j.error || "응답 없음 (Arduino 확인)");
+  refresh();
+}
+async function refresh() {
+  try {
+    const s = await (await fetch("/api/status")).json();
+    document.getElementById("state").textContent = label[s.state] || s.state;
+    const logs = await (await fetch("/api/logs")).json();
+    document.getElementById("logs").innerHTML = logs.slice(0, 8).map(
+      l => `<tr><td>${l.ts.slice(11)}</td><td>${l.event}</td><td>${l.source}</td></tr>`).join("");
+  } catch (e) {}
+}
+refresh();
+setInterval(refresh, 1000);
+</script>
+{% endblock %}
