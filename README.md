@@ -125,7 +125,7 @@ TG_TOKEN="<YOUR_BOT_TOKEN>" TG_CHAT_ID="<YOUR_CHAT_ID>" python3 app.py
 
 ## 6. AI 활용 내역 및 핵심 최종 프롬프트
 
-설계·코드 초안 단계에서 **Claude(Anthropic)**, 실물 배선 안내·디버깅·라즈베리파이 배포·문서화 단계에서 **Antigravity(Google Gemini)**를 활용하였다.
+설계·코드 초안 단계에서 **Claude** (Anthropic), 실물 배선 안내·디버깅·라즈베리파이 배포·문서화 단계에서 **Antigravity** (Google Gemini)를 활용하였다.
 
 1. **요구사항 분석 및 설계**
    > "원격 디지털 도어락 요구사항 5가지를 라즈베리파이(서버)와 아두이노(물리 제어)로 역할을 나눠 분석하고, 각 요구사항의 구현 방향과 확인 방법을 표로 정리해줘."
