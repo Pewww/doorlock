@@ -75,8 +75,8 @@
 
 | 요구사항 | 시험 항목 | 실측 결과 | 판정 | 데모 영상 |
 |---|---|---|---|---|
-| R-1 | LTE 실시간 영상 | Wi-Fi 해제 후 LTE + Tailscale 접속, `imx219` 실시간 영상 정상 표시 | 통과 ✅ | [01_lte_remote_stream.mp4](demo_videos/01_lte_remote_stream.mp4) |
-| R-2 | 원격 제어 · 5초 자동 잠금 | 로그인 후 `[열기]` 1초 내 서보 90°·초록 LED, `22:41:47`→`22:41:53` 자동 잠금 | 통과 ✅ | [01_lte_remote_stream.mp4](demo_videos/01_lte_remote_stream.mp4) |
+| R-1 · R-2 | LTE 로그인 · 실시간 영상 · 원격 개폐 | Wi-Fi 해제 후 LTE+Tailscale 접속 → 로그인(`1234`) → `imx219` 실시간 영상 + `[열기]`/`[잠그기]` + 5초 자동 잠금 | 통과 ✅ | [00_lte_login_basic_demo.mp4](demo_videos/00_lte_login_basic_demo.mp4) |
+| R-1 · R-3 | 실시간 영상 및 웹 출입 로그 갱신 | 원격·키패드·자동 잠금 이벤트가 웹 `최근 기록`에 실시간 반영 | 통과 ✅ | [01_lte_remote_stream.mp4](demo_videos/01_lte_remote_stream.mp4) |
 | R-3 | Telegram 푸시 · SQLite 로그 | 원격·키패드·자동잠금·오류·차단 전 이벤트 3초 내 푸시 및 `/logs` 일치 기록 | 통과 ✅ | [02_telegram_lockout_logs.mp4](demo_videos/02_telegram_lockout_logs.mp4) |
 | R-4 | 키패드 개폐 · 3회 입력 차단 | `1234#` 정상 개폐(`22:43:49`→`22:43:54`), 오입력 3회(`22:45:22~32`) 시 30초 차단 | 통과 ✅ | [03_keypad_hardware.mp4](demo_videos/03_keypad_hardware.mp4) |
 | R-4 | **Pi 분리 단독 동작 (핵심)** | Raspberry Pi USB 완전 분리, Arduino 단독 전원으로 키패드 개폐·자동 잠금 | 통과 ✅ | [04_standalone_no_pi.mp4](demo_videos/04_standalone_no_pi.mp4) |
